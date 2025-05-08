@@ -20,7 +20,6 @@ python-dotenv (opcional) | 0.21+
 <h3>Integrantes</h3>
 <ul>
 <li><strong>Brian Alexander Amezquita Parada</strong></li>
-<li><strong>Andrés Santiago Puentes Munevar</strong></li>
 </ul>
 <h3>Profesor</h3>
 <p><strong>Giovanny Alexander Briceño Riveros</strong></p>
@@ -101,7 +100,9 @@ TWILIO_FROM=+57XXXXXXXXXXX
 </code></pre>
 <h3>6️⃣ Ejecutar la aplicación</h3>
 <p>Abre varias terminales:</p>
-<pre><code class="language-bash"># 1) UI de productor
+<pre><code class="language-bash">
+
+# 1) UI de productor
 python productor.py
 
 # 2) Procesador de pedidos (UI Flet)
