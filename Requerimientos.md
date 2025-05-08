@@ -15,10 +15,14 @@
 
 | Código  | Descripción                                                                                                                                                     | Usuario | Desarrollador           |
 | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ----------------------- |
-| RNF01   | **Disponibilidad:** RabbitMQ debe configurarse en cluster con colas mirror para garantizar un uptime ≥ 99.9 %.                                                   | N/A     | Brian Amezquita Parada |
+### Requerimientos No Funcionales
+
+| Código | Descripción                                                                                                                                                                                   | Usuario | Desarrollador           |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ----------------------- |
+| RNF01  | **Aislamiento de entornos:** La aplicación debe usar el vhost `co.ucentral.tienda` en RabbitMQ para contener y aislar sus colas, exchanges y credenciales, garantizando control de acceso. | N/A     | Brian Amezquita Parada |
 | RNF02   | **Rendimiento:** El sistema debe procesar al menos **100 pedidos por segundo** sin degradar la interfaz de usuario.                                              | N/A     | Brian Amezquita Parada |
 | RNF03   | **Escalabilidad:** Permitir añadir dinámicamente nuevos productores y consumidores sin necesidad de downtime.                                                    | N/A     | Brian Amezquita Parada |
 | RNF04   | **Seguridad:** Todas las conexiones AMQP deben usar **TLS/SSL** y autenticación por credenciales.                                                               | N/A     | Brian Amezquita Parada |
 | RNF05   | **Usabilidad:** La interfaz Flet debe ser **responsiva**, accesible y mostrar mensajes de error claros al usuario.                                              | N/A     | Brian Amezquita Parada |
-| RNF06   | **Mantenibilidad:** Código modular, configuración externalizada en variables de entorno y fácil sustitución de credenciales y endpoints.                         | N/A     | Brian Amezquita Parada |
-| RNF07   | **Monitorización:** Exponer métricas de colas, exchanges y consumidores (p. ej. con **Prometheus**) para seguimiento y alertas.                                   | N/A     | Brian Amezquita Parada |
+| RNF06   | **Mantenibilidad:** Código modular, configuración externalizada en variables de entorno y fácil sustitución de credenciales.                         | N/A     | Brian Amezquita Parada |
+
