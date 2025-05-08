@@ -2,6 +2,9 @@
 
 A continuación se describen cada una de las clases que participan en el flujo de la aplicación, junto con sus atributos y métodos principales, para entender qué responsabilidad tiene cada componente.
 
+![image](https://github.com/user-attachments/assets/fb8ce6fc-01dc-41ac-b9f7-7ae5760a45f9)
+
+
 ---
 
 ## Exchanges (modelados como clases)
