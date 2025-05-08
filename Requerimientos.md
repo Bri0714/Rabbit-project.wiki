@@ -13,10 +13,6 @@
 
 ### Requerimientos No Funcionales
 
-| Código  | Descripción                                                                                                                                                     | Usuario | Desarrollador           |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ----------------------- |
-### Requerimientos No Funcionales
-
 | Código | Descripción                                                                                                                                                                                   | Usuario | Desarrollador           |
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ----------------------- |
 | RNF01  | **Aislamiento de entornos:** La aplicación debe usar el vhost `co.ucentral.tienda` en RabbitMQ para contener y aislar sus colas, exchanges y credenciales, garantizando control de acceso. | N/A     | Brian Amezquita Parada |
