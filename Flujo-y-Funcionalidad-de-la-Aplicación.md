@@ -177,17 +177,11 @@ python consumidor_email.py
 
 Al ejecutar este comando en la terminal, aparecerá el siguiente mensaje indicando que el consumidor está activo:
 
-```
-nginx
-```
-
 `Esperando notificaciones de SMS…`
-
-## Funcionamiento Interno
 
 El **Consumidor de SMS** se encarga de recibir los mensajes desde la cola `cola_sms`, que está enlazada al exchange `notificaciones_fanout`. Cuando un pedido se confirma, el mensaje es replicado a esta cola, y el consumidor se encarga de enviar un SMS al número asociado al cliente.
 
-### Flujo paso a paso:
+# Flujo paso a paso:
 
 1. Se conecta a RabbitMQ usando el vhost `co.ucentral.tienda`.
 2. Declara el exchange `notificaciones_fanout` de tipo `fanout`.
