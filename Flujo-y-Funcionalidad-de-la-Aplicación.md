@@ -76,9 +76,10 @@ Con RabbitMQ listo, se siguen los siguientes pasos en la terminal terminal (o ID
 
 ---
 
-```bash
-python consumidor_procesa_pedidos.py
-```
+2. **Consumidor de Procesamiento**  
+   ```bash
+   python consumidor_procesa_pedidos.py
+
 
 Se abre la UI Flet con la lista de 📦 Procesador de Pedidos.
 Verás el pedido pendiente junto al botón Confirmar envío a logística.
