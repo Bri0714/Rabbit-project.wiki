@@ -66,14 +66,12 @@ Con RabbitMQ listo, se siguen los siguientes pasos en la terminal terminal (o ID
 
 ### Flujo y evidencias
 
-| Paso | Descripción                                                                                               | Captura                                                                                                                                                   |
-| ---- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | **Formulario con datos:** pantalla inicial con todos los campos vacíos o ya completados.                  | ![image](https://github.com/user-attachments/assets/b4043c56-41bb-465a-a028-5128327861bd)                                                 |
-| 2    | **Mensaje de éxito en UI:** aparece el check verde y “Pedido enviado exitosamente.”                       | ![image](https://github.com/user-attachments/assets/b97e37c9-0e78-4cd0-8da8-28d7c3aa5f0a)
-                                               |
-| 3    | **Consola:** JSON del pedido publicado y mensaje de “Conexión cerrada.”                                   | ![image](https://github.com/user-attachments/assets/27895d78-0fb7-41b3-a64c-a82f1429ed60)                                       |
-| 4    | **RabbitMQ – Overview:** la cola `pedidos_nuevos` recibe 1 mensaje (Ready=1).                             | ![image](https://github.com/user-attachments/assets/d8de08fc-f493-4a6f-97fd-566926bd9de9)                                          |
-| 5    | **RabbitMQ – Detalle mensaje:** inspección del payload en `direct_pedidos` → `pedidos_nuevos`.            | ![image](https://github.com/user-attachments/assets/4d4dfbc1-ed2b-4b09-a769-b8e24fe44b05)
+| Paso | Descripción                                                                                               | Captura                                                                                                                                                     |
+| ---- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **Formulario con datos:** pantalla inicial con todos los campos vacíos o ya completados.                  | ![Paso 1 Formulario](https://github.com/user-attachments/assets/b4043c56-41bb-465a-a028-5128327861bd)                                                        |
+| 2    | **Mensaje de éxito en UI:** aparece el check verde y “Pedido enviado exitosamente.”                       | ![Paso 2 Éxito UI](https://github.com/user-attachments/assets/b97e37c9-0e78-4cd0-8da8-28d7c3aa5f0a)                                                        |
+| 3    | **Consola:** JSON del pedido publicado y mensaje de “Conexión cerrada.”                                   | ![Paso 3 Consola](https://github.com/user-attachments/assets/27895d78-0fb7-41b3-a64c-a82f1429ed60)                                                         |
+| 4    | **RabbitMQ – Overview:** la cola `pedidos_nuevos` recibe 1 mensaje (Ready=1).                             | ![Paso 4 Overview](https://github.com/user-attachments/assets/d8de08fc-f493-4a6f-97fd-566926bd9de9)                                                        |
+| 5    | **RabbitMQ – Detalle mensaje:** inspección del payload en `direct_pedidos` → `pedidos_nuevos`.            | ![Paso 5 Detalle](https://github.com/user-attachments/assets/4d4dfbc1-ed2b-4b09-a769-b8e24fe44b05)                                                         |
 
-                                       |
 ---
