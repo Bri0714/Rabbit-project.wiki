@@ -59,4 +59,4 @@ Con RabbitMQ listo, se siguen los siguientes pasos en la terminal terminal (o ID
 
 1. **Productor de Pedidos**  
    ```bash
-   python productor.py
+   python productor_pedidos.py
