@@ -52,3 +52,11 @@ Antes de ejecutar la aplicación, debes configurar tu broker RabbitMQ. Asegúrat
 | `cola_sms` ← `notificaciones_fanout`            | <img src="https://github.com/user-attachments/assets/802d66d4-76cc-45f6-8b71-cb4f751d30be" width="300px" alt="Binding cola_sms" />                         |
 
 ---
+
+## 2. Ejecución de la Aplicación
+
+Con RabbitMQ listo, se siguen los siguientes pasos en la terminal terminal (o IDE) para ver el funcionamiento de la aplicación:
+
+1. **Productor de Pedidos**  
+   ```bash
+   python productor.py
