@@ -119,3 +119,12 @@ python consumidor_logistica.py
 Se abre la UI Flet con el título "🚚 Logística de Pedidos".
 Por cada mensaje confirmado, aparece un contenedor con el texto
 "📦 <cliente> – <producto> listo para envío".
+
+### Flujo – Consumidor de Logística
+
+| Paso | Descripción                                                                                       | Captura                                                                                                                                           |
+| ---- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **Ejecución del consumidor**:<br>Arranca el servicio con:<br>```bash<br>python consumidor_logistica.py```<br>Se abre la UI Flet con el título “🚚 Pedidos Listos para Envío”. | ![Paso 1](https://github.com/user-attachments/assets/8383c3ef-fcf6-4110-91e6-4bcbdd31819c)                                                         |
+| 2    | **Procesamiento del mensaje**:<br>Al leer el mensaje de `procesados_logistica`, aparece en pantalla:<br>“📦 Brian Alexander Amezquita Parada – Camiseta Tipo Polo Unicentralista listo para envío”. | ![Paso 2](https://github.com/user-attachments/assets/d85cc5f3-3188-4546-9b77-b05127e0f3c2)                                                         |
+| 3    | **RabbitMQ – Overview tras ack**:<br>Después de procesar y hacer `ack`, la cola `procesados_logistica` queda con **Ready=0**, confirmando que el mensaje fue consumido. | ![Paso 3](https://github.com/user-attachments/assets/462c74f8-468b-4340-825e-2c4de91d2a62)                                                         |
+
