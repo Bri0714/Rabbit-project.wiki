@@ -130,26 +130,17 @@ Por cada mensaje confirmado, aparece un contenedor con el texto
 ```bash
 python consumidor_email.py
 ```
-# Consumidor de Email
 
-## Descripción
+# Descripción
 
 El Consumidor de Email es un componente del sistema que procesa los mensajes de la cola de RabbitMQ para enviar notificaciones por correo electrónico a los usuarios cuando se confirma un pedido.
-
-## Ejecución
-
-Para iniciar el consumidor:
-
-```bash
-python consumidor_email.py
-```
 
 En la consola aparecerá:
 ```
 Esperando notificaciones de e-mail...
 ```
 
-## Funcionamiento Interno
+# Funcionamiento Interno
 
 El consumidor de email:
 
@@ -172,5 +163,11 @@ Tras pulsar "Confirmar" en el Consumidor de Procesamiento, verás:
 ```
 ✅ Email enviado a bamezquitap@ucentral.edu.co para Brian Alexander Amezquita Parada
 ```
+| Paso | Descripción                                                                                                            | Captura                                                                                                                         |
+| ---- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **UI Notificador Email:** aparece el mensaje verde: “✅ Email enviado a bamezquitap@ucentral.edu.co para Brian Alexander Amezquita Parada”. | ![image](https://github.com/user-attachments/assets/221c4a44-a438-4888-b412-6a9535e67730) |
+| 2    | **RabbitMQ – Overview:** tras procesar el mensaje, `cola_email` queda en Ready=0 (ya entregado).                        | ![image](https://github.com/user-attachments/assets/2f61fa79-02f9-41b9-9fef-6fb039778fa2)                                      |
+| 3    | **Email recibido:** captura del correo real en la bandeja de entrada del destinatario.                                  | ![image](https://github.com/user-attachments/assets/a4258abe-115e-47a5-9248-f93847a2bcaf)                                  |
 
-Si tienes habilitada la UI de Flet, también aparecerá un contenedor verde con ese texto en pantalla.
+---
+
