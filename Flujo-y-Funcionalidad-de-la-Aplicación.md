@@ -157,6 +157,8 @@ Tras pulsar "Confirmar" en el Consumidor de Procesamiento, verás:
 ```
 ✅ Email enviado a bamezquitap@ucentral.edu.co para Brian Alexander Amezquita Parada
 ```
+### Flujo y Evidencias
+
 | Paso | Descripción                                                                                                            | Captura                                                                                                                         |
 | ---- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | **UI Notificador Email:** aparece el mensaje verde: “✅ Email enviado a bamezquitap@ucentral.edu.co para Brian Alexander Amezquita Parada”. | ![image](https://github.com/user-attachments/assets/221c4a44-a438-4888-b412-6a9535e67730) |
