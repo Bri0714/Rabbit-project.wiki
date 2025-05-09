@@ -130,17 +130,12 @@ Por cada mensaje confirmado, aparece un contenedor con el texto
 ```bash
 python consumidor_email.py
 ```
-
-# Descripción
-
 El Consumidor de Email es un componente del sistema que procesa los mensajes de la cola de RabbitMQ para enviar notificaciones por correo electrónico a los usuarios cuando se confirma un pedido.
 
 En la consola aparecerá:
 ```
 Esperando notificaciones de e-mail...
 ```
-
-# Funcionamiento Interno
 
 El consumidor de email:
 
@@ -156,7 +151,6 @@ El consumidor de email:
 6. Abre conexión TLS al servidor SMTP (smtp.gmail.com:587), se autentica con la contraseña de aplicación, y envía el mensaje.
 7. Hace ack en RabbitMQ para remover el mensaje de la cola.
 
-## Resultado
 
 Tras pulsar "Confirmar" en el Consumidor de Procesamiento, verás:
 
