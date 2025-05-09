@@ -173,7 +173,7 @@ Tras pulsar "Confirmar" en el Consumidor de Procesamiento, verás:
 python consumidor_email.py
 ```
 
-# Consumidor de SMS
+### Consumidor de SMS
 
 Al ejecutar este comando en la terminal, aparecerá el siguiente mensaje indicando que el consumidor está activo:
 
@@ -181,7 +181,7 @@ Al ejecutar este comando en la terminal, aparecerá el siguiente mensaje indican
 
 El **Consumidor de SMS** se encarga de recibir los mensajes desde la cola `cola_sms`, que está enlazada al exchange `notificaciones_fanout`. Cuando un pedido se confirma, el mensaje es replicado a esta cola, y el consumidor se encarga de enviar un SMS al número asociado al cliente.
 
-# Flujo paso a paso:
+### Flujo paso a paso:
 
 1. Se conecta a RabbitMQ usando el vhost `co.ucentral.tienda`.
 2. Declara el exchange `notificaciones_fanout` de tipo `fanout`.
@@ -207,6 +207,21 @@ Hola <cliente>, tu pedido de <producto> está en camino.
 ```
 
    * Hace `ack` del mensaje en RabbitMQ para removerlo de la cola.
+
+### Flujo y Evidencias
+
+### Flujo y evidencias – Paso 5: Consumidor de SMS
+
+| Paso | Descripción                                                                                                  | Captura                                                                                                                                                          |
+| ---- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **UI Notificador SMS:** Se inicia el consumidor y queda esperando notificaciones de SMS.                      | ![Paso 1](https://github.com/user-attachments/assets/e41c4477-a959-4070-9177-d5a2a6d11b90)                                                                        |
+| 2    | **SMS Enviado:** Tras confirmar el pedido, se muestra mensaje de éxito con el SID del SMS en la UI.           | ![Paso 2](https://github.com/user-attachments/assets/7df3b31d-1db4-403f-9307-80d48054d665)                                                                        |
+| 3    | **RabbitMQ Overview:** La cola `cola_sms` queda vacía después de procesar el mensaje.                         | ![Paso 3](https://github.com/user-attachments/assets/a9889068-e194-4fbf-be66-bd4212d7f41d)                                                                        |
+| 4    | **SMS en Teléfono:** Visualización del SMS recibido en el dispositivo móvil, enviado desde la cuenta de Twilio. | ![Paso 4](https://github.com/user-attachments/assets/3d982115-17c0-4255-a0a2-d240e587a93a)                                                                        |
+
+
+---
+
 
 ## Beneficio del uso de Exchange tipo Fanout
 
