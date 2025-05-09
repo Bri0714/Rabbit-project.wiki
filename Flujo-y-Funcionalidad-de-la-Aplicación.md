@@ -98,12 +98,17 @@ Cuando confirmas un pedido, además de reenviarlo a logística, se dispara el ex
 Cada consumidor (Email, SMS, Auditoría) lee su copia de forma independiente y procesa la notificación.
 
 ### Flujo y evidencias
+
+### Flujo y evidencias
+
 | Paso | Descripción                                                                                               | Captura                                                                                                                                                   |
 | ---- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | **UI inicial Procesador:** muestra el pedido con botón "Confirmar envío a logística".                     | ![Paso 1](https://github.com/user-attachments/assets/771f0a33-be4e-4014-acf8-ed2b371a79eb)                                                                 |
 | 2    | **Confirmación en UI:** aparece "✔ Pedido listo: Brian Alexander Amezquita Parada" en verde tras confirmar. | ![Paso 2](https://github.com/user-attachments/assets/b2d270ba-9118-4a18-a7f8-a62000b2ac6c)                                                                 |
-| 3    | **RabbitMQ – Overview:** las colas `cola_email` y `cola_sms` reciben 1 mensaje cada una (Ready=1).        | ![Paso 3](https://github.com/user-attachments/assets/1267e459-1ff2-454b-90e8-c8c436daaf64)                                                                 |
-| 4    | **RabbitMQ – Detalle fanout:** inspecciona el payload JSON entregado a `notificaciones_fanout`.            | ![Paso 4](https://github.com/user-attachments/assets/3dfd003b-f5da-42c3-b220-eab03da8f522)                                                                 |
+| 3    | **RabbitMQ – Overview (procesados_logistica):** la cola `procesados_logistica` recibe 1 mensaje (Ready=1). | ![Paso 3](https://github.com/user-attachments/assets/b78ebea2-e002-44d0-8b91-e889452f9256)                                                                 |
+| 4    | **RabbitMQ – Overview (cola_email & cola_sms):** ambas colas reciben 1 mensaje cada una (Ready=1).       | ![Paso 4](https://github.com/user-attachments/assets/1267e459-1ff2-454b-90e8-c8c436daaf64)                                                                 |
+| 5    | **RabbitMQ – Detalle fanout:** inspecciona el payload JSON entregado a `notificaciones_fanout`.            | ![Paso 5](https://github.com/user-attachments/assets/3dfd003b-f5da-42c3-b220-eab03da8f522)                                                                 |
+
 
 ---
 
