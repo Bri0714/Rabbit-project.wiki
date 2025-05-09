@@ -99,8 +99,6 @@ Cada consumidor (Email, SMS, Auditoría) lee su copia de forma independiente y p
 
 ### Flujo y evidencias
 
-### Flujo y evidencias
-
 | Paso | Descripción                                                                                               | Captura                                                                                                                                                   |
 | ---- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | **UI inicial Procesador:** muestra el pedido con botón "Confirmar envío a logística".                     | ![Paso 1](https://github.com/user-attachments/assets/771f0a33-be4e-4014-acf8-ed2b371a79eb)                                                                 |
@@ -112,7 +110,7 @@ Cada consumidor (Email, SMS, Auditoría) lee su copia de forma independiente y p
 
 ---
 
-## 3. **Consumidor de Logística**  
+3. **Consumidor de Logística**  
 ```bash
 python consumidor_logistica.py
 ```
@@ -120,7 +118,7 @@ Se abre la UI Flet con el título "🚚 Logística de Pedidos".
 Por cada mensaje confirmado, aparece un contenedor con el texto
 "📦 <cliente> – <producto> listo para envío".
 
-### Flujo – Consumidor de Logística
+### Flujo y Evidencias
 
 | Paso | Descripción                                                                                       | Captura                                                                                                                                           |
 | ---- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -128,3 +126,51 @@ Por cada mensaje confirmado, aparece un contenedor con el texto
 | 2    | **Procesamiento del mensaje**:<br>Al leer el mensaje de `procesados_logistica`, aparece en pantalla:<br>“📦 Brian Alexander Amezquita Parada – Camiseta Tipo Polo Unicentralista listo para envío”. | ![image](https://github.com/user-attachments/assets/2cd3877b-dcf5-4af5-9917-7d9d1001a8d1)                                                       |
 | 3    | **RabbitMQ – Overview tras ack**:<br>Después de procesar y hacer `ack`, la cola `procesados_logistica` queda con **Ready=0**, confirmando que el mensaje fue consumido. | ![image](https://github.com/user-attachments/assets/20df9854-04c4-402c-83fc-6a51c7c86da2)                                                         |
 
+4. **Consumidor de email**  
+```bash
+python consumidor_email.py
+```
+# Consumidor de Email
+
+## Descripción
+
+El Consumidor de Email es un componente del sistema que procesa los mensajes de la cola de RabbitMQ para enviar notificaciones por correo electrónico a los usuarios cuando se confirma un pedido.
+
+## Ejecución
+
+Para iniciar el consumidor:
+
+```bash
+python consumidor_email.py
+```
+
+En la consola aparecerá:
+```
+Esperando notificaciones de e-mail...
+```
+
+## Funcionamiento Interno
+
+El consumidor de email:
+
+1. Se conecta a RabbitMQ (vhost `co.ucentral.tienda`) y declara el exchange `notificaciones_fanout` (tipo fanout).
+2. Declara y enlaza la cola `cola_email` al exchange sin usar routing_key.
+3. Carga las credenciales SMTP (host, puerto, usuario y contraseña) desde variables de entorno o parámetros.
+4. Al recibir un mensaje JSON de `notificaciones_fanout`, comprueba que el campo email termine en `@ucentral.edu.co`.
+5. Construye un `EmailMessage` con:
+   - **From**: la cuenta smtp_user (por ejemplo `bamezquitap@ucentral.edu.co`)
+   - **To**: el email del pedido
+   - **Subject**: Pedido confirmado: \<producto\>
+   - **Body**: texto informando fecha y estado
+6. Abre conexión TLS al servidor SMTP (smtp.gmail.com:587), se autentica con la contraseña de aplicación, y envía el mensaje.
+7. Hace ack en RabbitMQ para remover el mensaje de la cola.
+
+## Resultado
+
+Tras pulsar "Confirmar" en el Consumidor de Procesamiento, verás:
+
+```
+✅ Email enviado a bamezquitap@ucentral.edu.co para Brian Alexander Amezquita Parada
+```
+
+Si tienes habilitada la UI de Flet, también aparecerá un contenedor verde con ese texto en pantalla.
