@@ -64,19 +64,21 @@ Con RabbitMQ listo, se siguen los siguientes pasos en la terminal terminal (o ID
 - Se abre una ventana Flet con formulario.
 - Rellena Cliente, Producto, Precio, Email, Teléfono y pulsa Enviar Pedido.
 
-![image](https://github.com/user-attachments/assets/b4043c56-41bb-465a-a028-5128327861bd)
+<html>
+<body>
+<!--StartFragment--><h4 data-start="412" data-end="435" class="">Flujo y evidencias</h4>
+<div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
+Paso | Descripción | Captura
+-- | -- | --
+1 | Formulario con datos: pantalla inicial con todos los campos vacíos o ya completados. | <img src="/mnt/data/70706675-0fb7-4190-91c8-53a66e6148ab.png" width="300px" alt="Formulario con datos" />
+2 | Mensaje de éxito en UI: aparece el check verde y “Pedido enviado exitosamente.” | <img src="/mnt/data/e0c1cef2-3fde-4a83-a0b9-95f5b5f88b82.png" width="300px" alt="Mensaje de éxito en UI" />
+3 | Consola: JSON del pedido publicado y mensaje de “Conexión cerrada.” | <img src="/mnt/data/b1e75558-9ed0-4055-bae1-bdbdcd065d59.png" width="300px" alt="Consola muestra JSON y cierre" />
+4 | RabbitMQ – Overview: la cola pedidos_nuevos recibe 1 mensaje (Ready=1). | <img src="/mnt/data/feac0a82-ca40-40ad-930d-0507b2fe7f64.png" width="400px" alt="Overview colas en RabbitMQ" />
+5 | RabbitMQ – Detalle mensaje: inspección del payload en direct_pedidos → pedidos_nuevos. | <img src="/mnt/data/c6ea0b00-2acd-40da-9654-219e409dfb41.png" width="400px" alt="Detalle del mensaje en RabbitMQ" />
 
-![image](https://github.com/user-attachments/assets/b97e37c9-0e78-4cd0-8da8-28d7c3aa5f0a)
-
-![image](https://github.com/user-attachments/assets/27895d78-0fb7-41b3-a64c-a82f1429ed60)
-
-![image](https://github.com/user-attachments/assets/d8de08fc-f493-4a6f-97fd-566926bd9de9)
-
-![image](https://github.com/user-attachments/assets/4d4dfbc1-ed2b-4b09-a769-b8e24fe44b05)
-
----
-
-<table> <tr> <td align="center"> <strong>Pantalla 1: Formulario vacío</strong><br> <img src="https://github.com/user-attachments/assets/b4043c56-41bb-465a-a028-5128327861bd" width="250px" alt="Formulario vacío" /> </td> <td align="center"> <strong>Pantalla 2: Datos ingresados</strong><br> <img src="https://github.com/user-attachments/assets/b97e37c9-0e78-4cd0-8da8-28d7c3aa5f0a" width="250px" alt="Datos ingresados" /> </td> </tr> <tr> <td align="center"> <strong>Pantalla 3: Validación de precio</strong><br> <img src="https://github.com/user-attachments/assets/27895d78-0fb7-41b3-a64c-a82f1429ed60" width="250px" alt="Validación precio" /> </td> <td align="center"> <strong>Pantalla 4: Mensaje de éxito</strong><br> <img src="https://github.com/user-attachments/assets/d8de08fc-f493-4a6f-97fd-566926bd9de9" width="250px" alt="Mensaje éxito" /> </td> </tr> <tr> <td align="center" colspan="2"> <strong>Pantalla 5: Consola confirma envío</strong><br> <img src="https://github.com/user-attachments/assets/4d4dfbc1-ed2b-4b09-a769-b8e24fe44b05" width="250px" alt="Consola confirma envío" /> </td> </tr> </table>
+</div></div><!--EndFragment-->
+</body>
+</html>
 
 
 
