@@ -106,8 +106,6 @@ Cada consumidor (Email, SMS, Auditoría) lee su copia de forma independiente y p
 Paso | Descripción | Captura
 -- | -- | --
 1 | UI inicial Procesador: muestra el pedido con botón "Confirmar envío a logística". |  
-![image](https://github.com/user-attachments/assets/0b7e614c-750c-4bcf-b817-0268e618499c)
-
 2 | Confirmación en UI: aparece "✔ Pedido listo: Brian Alexander Amezquita Parada" en verde tras confirmar. |  
 3 | RabbitMQ – Overview: las colas cola_email y cola_sms reciben 1 mensaje cada una (Ready=1). |  
 4 | RabbitMQ – Detalle fanout: inspecciona el payload JSON entregado a notificaciones_fanout. |  
@@ -115,4 +113,20 @@ Paso | Descripción | Captura
 </body></html><!--EndFragment-->
 </body>
 </html>
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h3>Flujo y evidencias</h3>
+
+Paso | Descripción | Captura
+-- | -- | --
+1 | UI inicial Procesador: muestra el pedido con botón "Confirmar envío a logística". |  
+2 | Confirmación en UI: aparece "✔ Pedido listo: Brian Alexander Amezquita Parada" en verde tras confirmar. |  
+3 | RabbitMQ – Overview: las colas cola_email y cola_sms reciben 1 mensaje cada una (Ready=1). |  
+4 | RabbitMQ – Detalle fanout: inspecciona el payload JSON entregado a notificaciones_fanout. |  
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
+
 
