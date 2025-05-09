@@ -167,45 +167,55 @@ Tras pulsar "Confirmar" en el Consumidor de Procesamiento, verás:
 
 ---
 
-## 5. Consumidor de SMS
+5. Consumidor de SMS
 
 ```bash
-python consumidor_sms.py
-En consola aparecerá:
+python consumidor_email.py
+```
 
+# Consumidor de SMS
+
+Al ejecutar este comando en la terminal, aparecerá el siguiente mensaje indicando que el consumidor está activo:
+
+```
 nginx
-Copiar
-Editar
-Esperando notificaciones de SMS…
-Al pulsar “Confirmar” en el Consumidor de Procesamiento, el flujo interno es:
+```
 
-Se conecta al vhost co.ucentral.tienda y declara el exchange notificaciones_fanout (type=fanout).
+`Esperando notificaciones de SMS…`
 
-Declara y enlaza la cola cola_sms al exchange sin usar routing_key.
+## Funcionamiento Interno
 
-Carga las credenciales de Twilio desde variables de entorno:
+El **Consumidor de SMS** se encarga de recibir los mensajes desde la cola `cola_sms`, que está enlazada al exchange `notificaciones_fanout`. Cuando un pedido se confirma, el mensaje es replicado a esta cola, y el consumidor se encarga de enviar un SMS al número asociado al cliente.
 
-TWILIO_SID
+### Flujo paso a paso:
 
-TWILIO_TOKEN
+1. Se conecta a RabbitMQ usando el vhost `co.ucentral.tienda`.
+2. Declara el exchange `notificaciones_fanout` de tipo `fanout`.
+3. Declara la cola `cola_sms` y la enlaza al exchange (sin `routing_key`).
+4. Carga las siguientes variables de entorno de Twilio:
+   * `TWILIO_SID`
+   * `TWILIO_TOKEN`
+   * `TWILIO_FROM`
+5. Al recibir un mensaje JSON:
+   * Extrae los datos del `cliente`, `producto`, y `telefono`.
+   * Si el número no contiene el prefijo internacional `+`, añade automáticamente `+57`.
+   * Genera un texto como:
 
-TWILIO_FROM
-
-Deserializa el mensaje JSON, extrae cliente, producto y telefono.
-
-Añade automáticamente el prefijo +57 si el número no lo incluye.
-
-Llama a la API de Twilio para enviar un SMS con el cuerpo:
-
+```
 Hola <cliente>, tu pedido de <producto> está en camino.
+```
 
-Muestra en la UI de Flet (o en consola) el mensaje de confirmación:
+   * Llama a la API de **Twilio** para enviar el mensaje.
+   * Imprime en la consola (o muestra en la UI):
 
-text
-Copiar
-Editar
+```
 ✅ SMS enviado a +57XXXXXXXXXX para <Cliente>. SID=<sid>
-Envía el ack a RabbitMQ para eliminar el mensaje de cola_sms.
+```
 
-Beneficio:
-Usando un exchange fanout, el mensaje de “pedido listo” se replica a todas las colas de notificación (email, SMS, auditoría) sin lógica adicional de routing.
+   * Hace `ack` del mensaje en RabbitMQ para removerlo de la cola.
+
+## Beneficio del uso de Exchange tipo Fanout
+
+El uso del **exchange** `notificaciones_fanout` permite que el mismo mensaje de confirmación se replique automáticamente en todas las colas conectadas (`cola_email`, `cola_sms`, `cola_auditoria`) sin necesidad de duplicar lógica o establecer claves de enrutamiento (routing keys).
+
+Esto facilita el desacoplamiento entre componentes, permitiendo que cada notificador funcione de forma autónoma sin depender de la lógica del productor.
