@@ -167,3 +167,45 @@ Tras pulsar "Confirmar" en el Consumidor de Procesamiento, verás:
 
 ---
 
+## 5. Consumidor de SMS
+
+```bash
+python consumidor_sms.py
+En consola aparecerá:
+
+nginx
+Copiar
+Editar
+Esperando notificaciones de SMS…
+Al pulsar “Confirmar” en el Consumidor de Procesamiento, el flujo interno es:
+
+Se conecta al vhost co.ucentral.tienda y declara el exchange notificaciones_fanout (type=fanout).
+
+Declara y enlaza la cola cola_sms al exchange sin usar routing_key.
+
+Carga las credenciales de Twilio desde variables de entorno:
+
+TWILIO_SID
+
+TWILIO_TOKEN
+
+TWILIO_FROM
+
+Deserializa el mensaje JSON, extrae cliente, producto y telefono.
+
+Añade automáticamente el prefijo +57 si el número no lo incluye.
+
+Llama a la API de Twilio para enviar un SMS con el cuerpo:
+
+Hola <cliente>, tu pedido de <producto> está en camino.
+
+Muestra en la UI de Flet (o en consola) el mensaje de confirmación:
+
+text
+Copiar
+Editar
+✅ SMS enviado a +57XXXXXXXXXX para <Cliente>. SID=<sid>
+Envía el ack a RabbitMQ para eliminar el mensaje de cola_sms.
+
+Beneficio:
+Usando un exchange fanout, el mensaje de “pedido listo” se replica a todas las colas de notificación (email, SMS, auditoría) sin lógica adicional de routing.
