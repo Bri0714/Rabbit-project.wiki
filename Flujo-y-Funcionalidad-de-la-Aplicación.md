@@ -38,9 +38,11 @@ Antes de ejecutar la aplicación, debes configurar tu broker RabbitMQ. Asegúrat
 
 ---
 
-### 5. Bindings
-
-En lugar de apilar las capturas una sobre otra, puedes organizarlas en una **tabla** o en un **grid** de dos columnas con leyendas. Por ejemplo:
+5. **Bindings**  
+   - Para cada cola, ve a su pestaña **“Bindings”** y enlaza:
+     - `pedidos_nuevos` ← `direct_pedidos` (routing_key=`pedidos_nuevos`)  
+     - `procesados_logistica` ← `direct_pedidos` (routing_key=`procesados_logistica`)  
+     - `cola_email`, `cola_sms`, `cola_auditoria` ← `notificaciones_fanout` (no routing key) 
 
 | Cola / Binding                                 | Captura                                                                                                                                                   |
 |-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
