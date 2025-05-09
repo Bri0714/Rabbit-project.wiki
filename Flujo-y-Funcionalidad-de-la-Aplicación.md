@@ -64,21 +64,15 @@ Con RabbitMQ listo, se siguen los siguientes pasos en la terminal terminal (o ID
 - Se abre una ventana Flet con formulario.
 - Rellena Cliente, Producto, Precio, Email, Teléfono y pulsa Enviar Pedido.
 
-<html>
-<body>
-<!--StartFragment--><h4 data-start="412" data-end="435" class="">Flujo y evidencias</h4>
-<div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
-Paso | Descripción | Captura
--- | -- | --
-1 | Formulario con datos: pantalla inicial con todos los campos vacíos o ya completados. | <img src="/mnt/data/70706675-0fb7-4190-91c8-53a66e6148ab.png" width="300px" alt="Formulario con datos" />
-2 | Mensaje de éxito en UI: aparece el check verde y “Pedido enviado exitosamente.” | <img src="/mnt/data/e0c1cef2-3fde-4a83-a0b9-95f5b5f88b82.png" width="300px" alt="Mensaje de éxito en UI" />
-3 | Consola: JSON del pedido publicado y mensaje de “Conexión cerrada.” | <img src="/mnt/data/b1e75558-9ed0-4055-bae1-bdbdcd065d59.png" width="300px" alt="Consola muestra JSON y cierre" />
-4 | RabbitMQ – Overview: la cola pedidos_nuevos recibe 1 mensaje (Ready=1). | <img src="/mnt/data/feac0a82-ca40-40ad-930d-0507b2fe7f64.png" width="400px" alt="Overview colas en RabbitMQ" />
-5 | RabbitMQ – Detalle mensaje: inspección del payload en direct_pedidos → pedidos_nuevos. | <img src="/mnt/data/c6ea0b00-2acd-40da-9654-219e409dfb41.png" width="400px" alt="Detalle del mensaje en RabbitMQ" />
+### Flujo y evidencias
 
-</div></div><!--EndFragment-->
-</body>
-</html>
+| Paso | Descripción                                                                                               | Captura                                                                                                                                                   |
+| ---- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **Formulario con datos:** pantalla inicial con todos los campos vacíos o ya completados.                  | <img src="/mnt/data/70706675-0fb7-4190-91c8-53a66e6148ab.png" width="300px" alt="Formulario con datos" />                                                 |
+| 2    | **Mensaje de éxito en UI:** aparece el check verde y “Pedido enviado exitosamente.”                       | <img src="/mnt/data/e0c1cef2-3fde-4a83-a0b9-95f5b5f88b82.png" width="300px" alt="Mensaje de éxito en UI" />                                               |
+| 3    | **Consola:** JSON del pedido publicado y mensaje de “Conexión cerrada.”                                   | <img src="/mnt/data/b1e75558-9ed0-4055-bae1-bdbdcd065d59.png" width="300px" alt="Consola muestra JSON y cierre" />                                       |
+| 4    | **RabbitMQ – Overview:** la cola `pedidos_nuevos` recibe 1 mensaje (Ready=1).                             | <img src="/mnt/data/feac0a82-ca40-40ad-930d-0507b2fe7f64.png" width="400px" alt="Overview colas en RabbitMQ" />                                          |
+| 5    | **RabbitMQ – Detalle mensaje:** inspección del payload en `direct_pedidos` → `pedidos_nuevos`.            | <img src="/mnt/data/c6ea0b00-2acd-40da-9654-219e409dfb41.png" width="400px" alt="Detalle del mensaje en RabbitMQ" />                                       |
 
 
-
+---
