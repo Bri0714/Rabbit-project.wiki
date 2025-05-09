@@ -107,5 +107,12 @@ Cada consumidor (Email, SMS, Auditoría) lee su copia de forma independiente y p
 
 ---
 
-
-
+```markdown
+## 3. **Consumidor de Logística**  
+```bash
+python consumidor_logistica.py
+```
+Se abre la UI Flet con el título "🚚 Logística de Pedidos".
+Por cada mensaje confirmado, aparece un contenedor con el texto
+"📦 <cliente> – <producto> listo para envío".
+```
