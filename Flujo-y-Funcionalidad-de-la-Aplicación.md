@@ -214,10 +214,16 @@ Hola <cliente>, tu pedido de <producto> está en camino.
 
 | Paso | Descripción                                                                                                  | Captura                                                                                                                                                          |
 | ---- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | **UI Notificador SMS:** Se inicia el consumidor y queda esperando notificaciones de SMS.                      | ![Paso 1](https://github.com/user-attachments/assets/e41c4477-a959-4070-9177-d5a2a6d11b90)                                                                        |
-| 2    | **SMS Enviado:** Tras confirmar el pedido, se muestra mensaje de éxito con el SID del SMS en la UI.           | ![Paso 2](https://github.com/user-attachments/assets/7df3b31d-1db4-403f-9307-80d48054d665)                                                                        |
-| 3    | **RabbitMQ Overview:** La cola `cola_sms` queda vacía después de procesar el mensaje.                         | ![Paso 3](https://github.com/user-attachments/assets/a9889068-e194-4fbf-be66-bd4212d7f41d)                                                                        |
-| 4    | **SMS en Teléfono:** Visualización del SMS recibido en el dispositivo móvil, enviado desde la cuenta de Twilio. | ![Paso 4](https://github.com/user-attachments/assets/3d982115-17c0-4255-a0a2-d240e587a93a)                                                                        |
+| 1    | **UI Notificador SMS:** Se inicia el consumidor y queda esperando notificaciones de SMS.                      | 
+![image](https://github.com/user-attachments/assets/96e63a2c-d9a7-45a0-8a43-975f337de075)
+![Paso 1](https://github.com/user-attachments/assets/e41c4477-a959-4070-9177-d5a2a6d11b90)                                                                        |
+| 2    | **SMS Enviado:** Tras confirmar el pedido, se muestra mensaje de éxito con el SID del SMS en la UI.           | 
+![Paso 1](https://github.com/user-attachments/assets/e41c4477-a959-4070-9177-d5a2a6d11b90)  
+                                                                        |
+| 3    | **RabbitMQ Overview:** La cola `cola_sms` queda vacía después de procesar el mensaje.                         | 
+![image](https://github.com/user-attachments/assets/ce454fea-beb9-45c7-b6b9-9cfc65d10f9f)
+                                                               |
+| 4    | **SMS en Teléfono:** Visualización del SMS recibido en el dispositivo móvil, enviado desde la cuenta de Twilio. | ![Paso 4]![twilio](https://github.com/user-attachments/assets/43f218f1-860a-40fb-ba16-708c76b04494)                                                                   |
 
 
 ---
