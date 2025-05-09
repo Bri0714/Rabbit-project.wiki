@@ -97,3 +97,20 @@ Cuando confirmas un pedido, además de reenviarlo a logística, se dispara el ex
 
 Cada consumidor (Email, SMS, Auditoría) lee su copia de forma independiente y procesa la notificación.
 
+### Flujo y evidencias
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h3>Flujo y evidencias</h3>
+
+Paso | Descripción | Captura
+-- | -- | --
+1 | UI inicial Procesador: muestra el pedido con botón "Confirmar envío a logística". |  
+2 | Confirmación en UI: aparece "✔ Pedido listo: Brian Alexander Amezquita Parada" en verde tras confirmar. |  
+3 | RabbitMQ – Overview: las colas cola_email y cola_sms reciben 1 mensaje cada una (Ready=1). |  
+4 | RabbitMQ – Detalle fanout: inspecciona el payload JSON entregado a notificaciones_fanout. |  
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
