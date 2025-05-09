@@ -76,30 +76,23 @@ Con RabbitMQ listo, se siguen los siguientes pasos en la terminal terminal (o ID
 
 ---
 
-## 2. Consumidor de Procesamiento
-
 ```bash
 python consumidor_procesa_pedidos.py
+```
 
 Se abre la UI Flet con la lista de 📦 Procesador de Pedidos.
-
 Verás el pedido pendiente junto al botón Confirmar envío a logística.
-
 Al pulsar el botón, el pedido se marca como "listo para envío" y se publica en:
+- Exchange direct_pedidos (routing_key=procesados_logistica)
+- Exchange notificaciones_fanout (fanout, sin routing key)
 
-Exchange direct_pedidos (routing_key=procesados_logistica)
+## Exchange Fanout & Notificaciones
 
-Exchange notificaciones_fanout (fanout, sin routing key)
-
-Exchange Fanout & Notificaciones
 Cuando confirmas un pedido, además de reenviarlo a logística, se dispara el exchange fanout notificaciones_fanout.
 Éste replica el mensaje a todas las colas ligadas:
-
-cola_email
-
-cola_sms
-
-cola_auditoria
+- cola_email
+- cola_sms
+- cola_auditoria
 
 Cada consumidor (Email, SMS, Auditoría) lee su copia de forma independiente y procesa la notificación.
 
